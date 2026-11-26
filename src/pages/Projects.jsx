@@ -20,8 +20,9 @@ function Projects() {
   return (
     <>
       <PageIntro eyebrow="Projects" title="Work that's" accent="live in production.">
-        A selection of web and mobile products I&apos;ve helped build — from fintech
-        platforms to health dashboards. Every card links to the live product.
+        Web and mobile products I&apos;ve helped build, from fintech platforms to
+        health dashboards. Each one opens a short case study with a link to the
+        live product.
       </PageIntro>
 
       <section className="shell mt-12">

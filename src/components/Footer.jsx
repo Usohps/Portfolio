@@ -7,8 +7,8 @@ function Footer() {
     <footer className="mt-24 border-t border-line">
       <div className="shell flex flex-col items-center justify-between gap-6 py-10 sm:flex-row">
         <div className="text-center sm:text-left">
-          <Link to="/" className="font-display text-lg font-bold">
-            <span className="text-gradient">{profile.brand}</span>
+          <Link to="/" className="font-display text-lg font-bold text-fg">
+            {profile.brand}
             <span className="text-cyan">~</span>
           </Link>
           <p className="mt-1 text-sm">

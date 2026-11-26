@@ -7,7 +7,7 @@ function PageIntro({ eyebrow, title, accent, children }) {
         className="mt-4 animate-rise text-[clamp(2.6rem,7.5vw,5.5rem)] font-semibold leading-[1] tracking-tight"
         style={{ animationDelay: "80ms" }}
       >
-        {title} <span className="text-gradient">{accent}</span>
+        {title} <span className="text-cyan">{accent}</span>
       </h1>
       <p
         className="mt-6 max-w-2xl animate-rise text-lg"

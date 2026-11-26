@@ -7,8 +7,10 @@ import Home from "./pages/Home";
 // Secondary pages are split out so the home page ships the minimum JS.
 const loadProjects = () => import("./pages/Projects");
 const loadBlog = () => import("./pages/Blog");
+const loadCaseStudy = () => import("./pages/CaseStudy");
 const Projects = lazy(loadProjects);
 const Blog = lazy(loadBlog);
+const CaseStudy = lazy(loadCaseStudy);
 
 /** Scrolls to the #hash target when there is one, otherwise back to the top. */
 function ScrollManager() {
@@ -28,19 +30,6 @@ function ScrollManager() {
   return null;
 }
 
-function Background() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div className="bg-grid absolute inset-0" />
-      <div className="orb orb-cyan -left-[20vmax] -top-[25vmax] h-[70vmax] w-[70vmax] animate-drift" />
-      <div
-        className="orb orb-violet -right-[25vmax] top-[10vmax] h-[75vmax] w-[75vmax] animate-drift"
-        style={{ animationDelay: "-11s" }}
-      />
-    </div>
-  );
-}
-
 function Pages() {
   const { pathname } = useLocation();
 
@@ -52,6 +41,7 @@ function Pages() {
           <Route path="/" element={<Home />} />
           <Route path="/pages/projects" element={<Projects />} />
           <Route path="/pages/blog" element={<Blog />} />
+          <Route path="/work/:id" element={<CaseStudy />} />
           <Route path="/pages/blogs" element={<Navigate to="/pages/blog" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
@@ -66,6 +56,7 @@ function App() {
     const warm = () => {
       loadProjects();
       loadBlog();
+      loadCaseStudy();
     };
     if ("requestIdleCallback" in window) {
       const id = window.requestIdleCallback(warm, { timeout: 3000 });
@@ -84,7 +75,6 @@ function App() {
         Skip to content
       </a>
       <div className="scroll-progress" aria-hidden="true" />
-      <Background />
       <ScrollManager />
       <Navbar />
       <Pages />

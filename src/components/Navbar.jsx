@@ -20,6 +20,9 @@ function Navbar() {
   const { pathname, hash } = useLocation();
   const { theme, toggle } = useTheme();
   const nextTheme = theme === "dark" ? "light" : "dark";
+  // Case studies live under /work but belong to the Projects section
+  const active = (to, isActive) =>
+    isActive || (to === "/pages/projects" && pathname.startsWith("/work/"));
 
   // Close the mobile menu whenever the route changes
   useEffect(() => setOpen(false), [pathname, hash]);
@@ -43,13 +46,18 @@ function Navbar() {
             aria-label={`${profile.brand} home`}
             className="font-display text-lg font-bold tracking-tight text-fg"
           >
-            <span className="text-gradient">{profile.brand}</span>
+            {profile.brand}
             <span className="text-cyan">~</span>
           </Link>
 
           <div className="hidden items-center gap-1 md:flex">
             {links.map((l) => (
-              <NavLink key={l.to} to={l.to} end={l.end} className={desktopLink}>
+              <NavLink
+                key={l.to}
+                to={l.to}
+                end={l.end}
+                className={({ isActive }) => desktopLink({ isActive: active(l.to, isActive) })}
+              >
                 {l.label}
               </NavLink>
             ))}
@@ -111,7 +119,7 @@ function Navbar() {
                     end={l.end}
                     className={({ isActive }) =>
                       `flex min-h-[48px] items-center justify-between rounded-xl px-4 font-display text-lg ${
-                        isActive ? "bg-tint/[0.06] text-cyan" : "text-fg"
+                        active(l.to, isActive) ? "bg-tint/[0.06] text-cyan" : "text-fg"
                       }`
                     }
                   >

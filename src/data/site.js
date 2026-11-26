@@ -11,13 +11,11 @@ export const profile = {
   email: "usohps@gmail.com",
   resumeUrl,
   resumeFileName: "Princewill-Samuel-Resume.pdf",
-  focus: ["fintech platforms", "responsive web apps", "mobile-first interfaces"],
+  availability: "Open to full-time roles and contract work",
+  pitch:
+    "I build the interfaces people use to move money, manage their health and run their business.",
   intro:
-    "I build fast, responsive interfaces for web and mobile — with over five years of experience turning complex products into experiences that feel effortless.",
-  bio: [
-    "I'm a software developer with over five years of experience in demanding environments, focused on responsive client interfaces and better interaction on web and mobile applications.",
-    "My recent work spans fintech and health: multi-currency wallets, bill-payment platforms, bank-connectivity APIs and analytics dashboards — built mostly with React, Vue and Tailwind CSS, with Node.js and MongoDB when a project calls for full-stack work.",
-  ],
+    "Software developer with 5+ years shipping production web and mobile frontends in React, Vue and Tailwind CSS, including fintech products like Myaza, VistaPay and Verifrica.",
 };
 
 export const socials = [
@@ -31,21 +29,27 @@ export const socials = [
   { name: "Email", icon: "mail", url: "mailto:usohps@gmail.com" },
 ];
 
-export const capabilities = [
+// "What I bring" — each one points at the projects that prove it.
+export const services = [
   {
-    icon: "code",
-    title: "Interface engineering",
-    text: "Pixel-perfect, reusable UI taken from design mockup to production with React and Vue.",
+    title: "Fintech and payments frontends",
+    text: "Wallets, transfers, cards, bill payments and bank connectivity: flows where every state, error and edge case has to be right.",
+    proof: ["myaza", "vistapay-web", "verifrica"],
   },
   {
-    icon: "phone",
-    title: "Responsive by default",
-    text: "Layouts and interactions that hold up from small phones to wide desktop screens.",
+    title: "Dashboards and data-heavy UI",
+    text: "Charts, tables and account views that make dense data quick to read and easy to act on.",
+    proof: ["healthbook-web", "verifrica"],
   },
   {
-    icon: "link",
-    title: "API integration",
-    text: "Authentication flows, payments and data-heavy dashboards wired cleanly to backend APIs.",
+    title: "Responsive product and marketing sites",
+    text: "Fast, accessible sites that hold up on a small phone, a wide desktop and everything between.",
+    proof: ["turbomedics", "children-ngo", "healthbook-mobile"],
+  },
+  {
+    title: "Full-stack when it's needed",
+    text: "When a product needs a backend too, I build it with Node.js, Express and MongoDB and ship the whole thing.",
+    proof: ["ourhaven"],
   },
 ];
 
@@ -95,11 +99,26 @@ export const articles = [
 export const mediumUrl = "https://medium.com/@usohps";
 
 // Derived from real data so the numbers never drift from the content.
+const liveProducts = (list) => new Set(list.map((p) => p.url)).size;
+
+/** 510000 → "510k+", 10000 → "10k+" */
+const compact = (n) =>
+  n >= 1_000_000
+    ? `${+(n / 1_000_000).toFixed(1)}M+`
+    : n >= 1000
+      ? `${Math.floor(n / 1000)}k+`
+      : `${n}+`;
+
+export const totalUsers = projects.reduce((sum, p) => sum + (p.users || 0), 0);
+
 export const stats = [
-  { value: "5+", label: "Years building" },
+  ...(totalUsers > 0
+    ? [{ value: compact(totalUsers), label: "Users on products I've worked on", highlight: true }]
+    : []),
+  { value: "5+", label: "Years shipping production UI" },
+  { value: String(liveProducts(projects)), label: "Products shipped" },
   {
-    value: String(new Set(projects.map((p) => p.url)).size),
-    label: "Products shipped",
+    value: String(liveProducts(projects.filter((p) => p.domain === "fintech"))),
+    label: "Fintech platforms",
   },
-  { value: String(articles.length), label: "Articles published" },
 ];
